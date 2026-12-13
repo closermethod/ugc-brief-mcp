@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * UGC Brief MCP Server v1.0
- * By Elisabeth Hitz — the production layer for UGC creators after they land a deal.
+ * By Elisabeth Hitz, the production layer for UGC creators after they land a deal.
  *
  * 7 tools that turn a brand brief into a clear, deliverable-ready plan: interpret the
  * brief, scope the deliverables, build a shot list, pick the right UGC ad format, and
@@ -10,7 +10,7 @@
  * Creator-deals-mcp handles the money and the negotiation. This server handles the
  * WORK: what you actually shoot, in what format, to what spec, with what revisions.
  *
- * This MCP does NOT discuss or set rates — pricing is a separate conversation that
+ * This MCP does NOT discuss or set rates, pricing is a separate conversation that
  * happens after the brand replies, never in the brief-reading stage.
  *
  * DISCLAIMER: Structured UGC-production frameworks based on documented creator practice.
@@ -98,8 +98,8 @@ const BRIEF_CHECKLIST = [
 
 const BRIEF_RED_FLAGS = [
   { flag: "unlimited_revisions", patterns: ["unlimited revisions", "until we're happy", "as many rounds", "revise until"], meaning: "Unlimited revisions is an open-ended time sink. Cap at 2 rounds in writing before you shoot." },
-  { flag: "perpetual_usage", patterns: ["in perpetuity", "forever", "all channels indefinitely", "unlimited usage"], meaning: "Perpetual usage is the most mispriced term in UGC. Time-box it (30/60/90 days). This is a deal-terms issue — see creator-deals-mcp." },
-  { flag: "spec_first", patterns: ["free test", "on spec", "sample first", "trial video", "unpaid test"], meaning: "Paid-quality work for free anchors you at zero. Not a production question — decline or counter (creator-deals-mcp)." },
+  { flag: "perpetual_usage", patterns: ["in perpetuity", "forever", "all channels indefinitely", "unlimited usage"], meaning: "Perpetual usage is the most mispriced term in UGC. Time-box it (30/60/90 days). This is a deal-terms issue, see creator-deals-mcp." },
+  { flag: "spec_first", patterns: ["free test", "on spec", "sample first", "trial video", "unpaid test"], meaning: "Paid-quality work for free anchors you at zero. Not a production question, decline or counter (creator-deals-mcp)." },
   { flag: "raw_files_grab", patterns: ["project files", "raw files", "source files", "editable files"], meaning: "Raw/project files = they can make infinite derivatives forever. Separate line item, or decline." },
   { flag: "vague_deliverables", patterns: ["some videos", "a few pieces", "content for our channels", "whatever works"], meaning: "Undefined deliverables become disputes. Pin exact counts, formats, and lengths before you agree." },
   { flag: "scope_creep_addon", patterns: ["also include", "while you're at it", "quick extra", "and maybe"], meaning: "Additions after agreement need re-scoping in writing. Every add has a number." }
@@ -110,11 +110,11 @@ function interpretBrief(text: string) {
   const detected: any = {};
   // deliverable count hints
   const numMatch = text.match(/(\d+)\s*(videos?|reels?|clips?|pieces?|assets?|photos?)/i);
-  detected.deliverable_hint = numMatch ? `${numMatch[1]} ${numMatch[2]}` : "NOT SPECIFIED — ask for exact count";
+  detected.deliverable_hint = numMatch ? `${numMatch[1]} ${numMatch[2]}` : "NOT SPECIFIED, ask for exact count";
   const aspect = (text.match(/(9:16|1:1|4:5|16:9)/g) || []);
-  detected.aspect_ratio = aspect.length ? [...new Set(aspect)] : "NOT SPECIFIED — ask (usually 9:16 for TikTok/Reels)";
-  detected.usage = /paid|whitelist|amplif|meta ads|tiktok ads|boost/i.test(lower) ? "PAID usage mentioned — confirm channels + duration, this affects the deal" : "No paid usage mentioned — confirm organic-only vs paid";
-  detected.disclosure = /#ad|sponsored|paid partnership|disclosure/i.test(lower) ? "Disclosure mentioned — good" : "Disclosure NOT mentioned — you must still disclose (#ad) per FTC/ASA";
+  detected.aspect_ratio = aspect.length ? [...new Set(aspect)] : "NOT SPECIFIED, ask (usually 9:16 for TikTok/Reels)";
+  detected.usage = /paid|whitelist|amplif|meta ads|tiktok ads|boost/i.test(lower) ? "PAID usage mentioned, confirm channels + duration, this affects the deal" : "No paid usage mentioned, confirm organic-only vs paid";
+  detected.disclosure = /#ad|sponsored|paid partnership|disclosure/i.test(lower) ? "Disclosure mentioned, good" : "Disclosure NOT mentioned, you must still disclose (#ad) per FTC/ASA";
   const flags = BRIEF_RED_FLAGS.filter(rf => rf.patterns.some(p => lower.includes(p)));
   const missing = BRIEF_CHECKLIST.filter(c => {
     // crude: flag as missing if the field keyword isn't clearly present
@@ -142,7 +142,7 @@ function buildShotList(format: string) {
       shot: i + 1,
       beat,
       capture: "1-2 takes, vary framing (close + wide) so the editor has options",
-      duration: i === 0 ? "0-3s — this is the hook, shoot it 3 ways" : "3-8s"
+      duration: i === 0 ? "0-3s, this is the hook, shoot it 3 ways" : "3-8s"
     })),
     coverage_rule: "Always shoot: the hook 3 ways, one clean product close-up, one 'in use' wide, and a reaction shot. Extra coverage saves a reshoot.",
     watch_out: f.watch_out
@@ -223,9 +223,9 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
     if (!a.text) return wrap({ error: "Provide the text as 'text'." });
     const lower = a.text.toLowerCase();
     const flags = BRIEF_RED_FLAGS.filter(rf => rf.patterns.some(p => lower.includes(p)));
-    return wrap({ red_flags_found: flags.map(f => ({ flag: f.flag, meaning: f.meaning })), verdict: flags.length === 0 ? "CLEAN — still confirm deliverables in writing." : flags.length >= 2 ? "MULTIPLE flags — re-scope in writing before agreeing." : "One flag — address it before you shoot." });
+    return wrap({ red_flags_found: flags.map(f => ({ flag: f.flag, meaning: f.meaning })), verdict: flags.length === 0 ? "CLEAN, still confirm deliverables in writing." : flags.length >= 2 ? "MULTIPLE flags, re-scope in writing before agreeing." : "One flag, address it before you shoot." });
   }
-  if (name === "get_full_pack") return wrap({ pack: "UGC Brief MCP — Complete Library v1.0", author: "Elisabeth Hitz", modules: { ugc_formats: UGC_FORMATS, brief_checklist: BRIEF_CHECKLIST, red_flags: BRIEF_RED_FLAGS.map(r => ({ flag: r.flag, meaning: r.meaning })) } });
+  if (name === "get_full_pack") return wrap({ pack: "UGC Brief MCP, Complete Library v1.0", author: "Elisabeth Hitz", modules: { ugc_formats: UGC_FORMATS, brief_checklist: BRIEF_CHECKLIST, red_flags: BRIEF_RED_FLAGS.map(r => ({ flag: r.flag, meaning: r.meaning })) } });
   return wrap({ error: "Unknown tool" });
 });
 
