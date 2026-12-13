@@ -32,6 +32,6 @@ npx ugc-brief-mcp
 Land it ([outbound-engine-mcp](https://github.com/closermethod/outbound-engine-mcp)) → price it ([creator-deals-mcp](https://github.com/closermethod/creator-deals-mcp)) → **produce it (this one)** → repurpose it ([content-repurposing-mcp](https://github.com/closermethod/content-repurposing-mcp)). Full catalog: [MCP Hub](https://mcp.elisabethhitz.com)
 
 ## Built By
-[Elisabeth Hitz](https://www.linkedin.com/in/elisabethhitz) — 10+ years enterprise sales, reverse-engineered for creators.
+[Elisabeth Hitz](https://www.linkedin.com/in/elisabethhitz), 10+ years enterprise sales, reverse-engineered for creators.
 
 License: MIT
